@@ -1,4 +1,5 @@
 import os
+import re
 import numpy as np
 import pandas as pd
 import torch
@@ -50,8 +51,47 @@ class CLIPPCQA_Dataset(data.Dataset):
             for filename in files:
                 if filename.lower().endswith(supported_exts):
                     stem = os.path.splitext(filename)[0]
-                    index.setdefault(stem, os.path.join(root, filename))
+                    path = os.path.join(root, filename)
+                    index.setdefault(stem, path)
+                    index.setdefault(stem.lower(), path)
         return index
+
+    def _candidate_point_cloud_stems(self, key):
+        stem = os.path.splitext(os.path.basename(str(key)))[0]
+        candidates = [stem]
+
+        # SJTU distorted samples can be named statue_16.ply while the
+        # corresponding reference point cloud is statue.ply.
+        candidates.append(re.sub(r"_\d+$", "", stem))
+
+        # WPC-style samples keep the reference object before these distortion tags.
+        candidates.append(re.sub(r"_(gQP|gsigma|level|pqs|tsl)_.*$", "", stem))
+
+        # LS-PCQA/BASICS-style samples keep the object before the distortion token.
+        for token in [
+            "Octree",
+            "GammaNoise",
+            "MultiplicativeGaussianNoise",
+            "reconstruction",
+            "limitlossyG-lossyA",
+            "LumaNoise",
+            "lossless-geom-lossy-attrs",
+        ]:
+            marker = "_" + token
+            if marker in stem:
+                candidates.append(stem.split(marker)[0])
+
+        prefix_matches = [
+            indexed_stem for indexed_stem in self.pc_file_index
+            if stem.startswith(indexed_stem + "_")
+        ]
+        candidates.extend(sorted(prefix_matches, key=len, reverse=True))
+
+        unique_candidates = []
+        for candidate in candidates:
+            if candidate and candidate not in unique_candidates:
+                unique_candidates.append(candidate)
+        return unique_candidates
 
     def _read_ply_xyz(self, pc_path):
         try:
@@ -109,41 +149,40 @@ class CLIPPCQA_Dataset(data.Dataset):
     def _resolve_point_cloud_path(self, idx, img_name):
         row = self.dataInfo.iloc[idx]
 
-        # Fix: remove view index (e.g., soldier_28 → soldier)
-        base_stem = os.path.splitext(img_name)[0]
-        if "_" in base_stem:
-            base_stem = base_stem.split("_")[0]
-
         keys = []
         for column in self.geom_path_columns:
             if column in row and pd.notna(row[column]):
                 keys.append(str(row[column]))
 
-        # Add both original and cleaned stem
         keys.append(img_name)
-        keys.append(base_stem)
 
         for key in keys:
-            stem = os.path.splitext(os.path.basename(key))[0]
-
-            # direct match
             if key in self.pc_file_index:
                 return self.pc_file_index[key]
-            if stem in self.pc_file_index:
-                return self.pc_file_index[stem]
+            if str(key).lower() in self.pc_file_index:
+                return self.pc_file_index[str(key).lower()]
 
             # try absolute or relative paths
             key_path = key if os.path.isabs(key) else os.path.join(self.data_dir_pc, key)
             if os.path.exists(key_path):
                 return key_path
 
-            # try extensions
-            for ext in [".ply", ".xyz", ".txt", ".npy", ".pt"]:
-                candidate = os.path.join(self.data_dir_pc, stem + ext)
-                if os.path.exists(candidate):
-                    return candidate
+            for stem in self._candidate_point_cloud_stems(key):
+                if stem in self.pc_file_index:
+                    return self.pc_file_index[stem]
+                if stem.lower() in self.pc_file_index:
+                    return self.pc_file_index[stem.lower()]
 
-        raise FileNotFoundError(f"Point cloud file not found for {img_name} in {self.data_dir_pc}")
+                for ext in [".ply", ".xyz", ".txt", ".npy", ".pt"]:
+                    candidate = os.path.join(self.data_dir_pc, stem + ext)
+                    if os.path.exists(candidate):
+                        return candidate
+
+        examples = list(self.pc_file_index.keys())[:10]
+        raise FileNotFoundError(
+            f"Point cloud file not found for {img_name} in {self.data_dir_pc}. "
+            f"Tried exact sample names and reference-name fallbacks. Indexed examples: {examples}"
+        )
 
 
     def _load_point_cloud(self, idx, img_name):
