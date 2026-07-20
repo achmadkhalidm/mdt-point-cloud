@@ -108,28 +108,43 @@ class CLIPPCQA_Dataset(data.Dataset):
 
     def _resolve_point_cloud_path(self, idx, img_name):
         row = self.dataInfo.iloc[idx]
+
+        # Fix: remove view index (e.g., soldier_28 → soldier)
+        base_stem = os.path.splitext(img_name)[0]
+        if "_" in base_stem:
+            base_stem = base_stem.split("_")[0]
+
         keys = []
         for column in self.geom_path_columns:
             if column in row and pd.notna(row[column]):
                 keys.append(str(row[column]))
+
+        # Add both original and cleaned stem
         keys.append(img_name)
+        keys.append(base_stem)
 
         for key in keys:
             stem = os.path.splitext(os.path.basename(key))[0]
+
+            # direct match
             if key in self.pc_file_index:
                 return self.pc_file_index[key]
             if stem in self.pc_file_index:
                 return self.pc_file_index[stem]
 
+            # try absolute or relative paths
             key_path = key if os.path.isabs(key) else os.path.join(self.data_dir_pc, key)
             if os.path.exists(key_path):
                 return key_path
+
+            # try extensions
             for ext in [".ply", ".xyz", ".txt", ".npy", ".pt"]:
                 candidate = os.path.join(self.data_dir_pc, stem + ext)
                 if os.path.exists(candidate):
                     return candidate
 
         raise FileNotFoundError(f"Point cloud file not found for {img_name} in {self.data_dir_pc}")
+
 
     def _load_point_cloud(self, idx, img_name):
         pc_path = self._resolve_point_cloud_path(idx, img_name)
