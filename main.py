@@ -91,6 +91,7 @@ if __name__=='__main__':
     data_dir_color = args.data_dir_color
     data_dir_depth = args.data_dir_depth
     best_all = np.zeros([args.k_fold_num, 4])
+    os.makedirs('ckpts', exist_ok=True)
 
     for k_fold_id in range(1,args.k_fold_num + 1):
 
@@ -101,29 +102,31 @@ if __name__=='__main__':
 
         quality_classes =['bad', 'poor', 'fair', 'good', 'excellent'] 
         if database == 'SJTU':           
-            train_filename_list = './csvfiles/SJTU-PCQA/sjtu_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/SJTU-PCQA/sjtu_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/SJTU-PCQA/sjtu_data_info/total_raw_score.csv'
+            train_filename_list = './csvfiles/sjtu_data_info/train_'+str(k_fold_id)+'.csv'
+            test_filename_list = './csvfiles/sjtu_data_info/test_'+str(k_fold_id)+'.csv'
+            raw_score_path = './csvfiles/sjtu_data_info/total_raw_score.csv'
             score_list = [2.0, 4.0, 6.0, 8.0, 10.0]
 
 
         elif database == 'LS_PCQA_part':
-            train_filename_list = './csvfiles/LS-PCQA/ls_pcqa_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/LS-PCQA/ls_pcqa_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/LS-PCQA/ls_pcqa_data_info/total_raw_score.csv'
+            train_filename_list = './csvfiles/ls_pcqa_data_info/train_'+str(k_fold_id)+'.csv'
+            test_filename_list = './csvfiles/ls_pcqa_data_info/test_'+str(k_fold_id)+'.csv'
+            raw_score_path = './csvfiles/ls_pcqa_data_info/total_raw_score.csv'
             score_list = [1.0, 2.0, 3.0, 4.0, 5.0]
 
         elif database == 'BASICS':
-            train_filename_list = './csvfiles/BASICS/basics_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/BASICS/basics_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/BASICS/basics_data_info/total_raw_score.csv'
+            train_filename_list = './csvfiles/basics_data_info/train_'+str(k_fold_id)+'.csv'
+            test_filename_list = './csvfiles/basics_data_info/test_'+str(k_fold_id)+'.csv'
+            raw_score_path = './csvfiles/basics_data_info/total_raw_score.csv'
             score_list = [0.0, 1.0, 2.0, 3.0, 4.0]
 
         elif database == 'WPC':
-            train_filename_list = './csvfiles/WPC/wpc_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/WPC/wpc_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/WPC/wpc_data_info/total_raw_score.csv'
+            train_filename_list = './csvfiles/wpc_data_info/train_'+str(k_fold_id)+'.csv'
+            test_filename_list = './csvfiles/wpc_data_info/test_'+str(k_fold_id)+'.csv'
+            raw_score_path = './csvfiles/wpc_data_info/total_raw_score.csv'
             score_list = [20.0, 40.0, 60.0, 80.0, 100.0]
+        else:
+            raise ValueError(f"Unsupported database: {database}")
 
         transformations_train = transforms.Compose([transforms.RandomCrop(224),transforms.ToTensor(),\
                 transforms.Normalize(mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225])])
@@ -200,7 +203,7 @@ if __name__=='__main__':
                 torch.autograd.backward(loss)
                 optimizer.step()
 
-            avg_loss = sum(batch_losses) / (len(train_dataset) // batch_size)
+            avg_loss = sum(batch_losses) / max(len(batch_losses), 1)
             print('Epoch %d averaged training loss: %.4f' % (epoch + 1, avg_loss))
 
             scheduler.step()
@@ -239,8 +242,7 @@ if __name__=='__main__':
                 if avg_loss < min_training_loss:
                     print('--------------------------------')
                     print("Update best model using best_val_criterion ")
-                    # torch.save(model.state_dict(), 'ckpts/' + database + '_' + str(k_fold_id) + '_best_model.pth')
-                    # scio.savemat(trained_model_file+'.mat',{'y_pred':y_pred,'y_test':y_test})
+                    torch.save(model.state_dict(), 'ckpts/' + database + '_' + str(k_fold_id) + '_best_model.pth')
                     best[0:4] = [test_PLCC, test_SROCC, test_RMSE, test_KROCC]
                     min_training_loss = avg_loss
 
@@ -257,5 +259,5 @@ if __name__=='__main__':
     print('------------------------------', database, '-------------------------------')
     print('num_epochs:', num_epochs, ', batchsize:', batch_size, ', img_num:', img_length_read, ', lr:', args.learning_rate, 'n_ctx:', args.n_ctx, 'class_token_position:', args.class_token_position)
     print('*************************************************************************************************************************')
-    print("The mean val results: PLCC={:.4f}, SROCC={:.4f}, RMSE={:.4f}, KROCC={:.4f}".format(best[0], best[1], best[2], best[3]))
+    print("The mean val results: PLCC={:.4f}, SROCC={:.4f}, RMSE={:.4f}, KROCC={:.4f}".format(best_mean[0], best_mean[1], best_mean[2], best_mean[3]))
     print('*************************************************************************************************************************')
