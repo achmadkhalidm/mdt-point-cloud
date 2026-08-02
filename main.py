@@ -17,6 +17,16 @@ from torch.nn import functional as F
 from math import cos, pi
 from thop import profile
 
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def project_path(*parts):
+    return os.path.join(PROJECT_DIR, *parts)
+
+def resolve_project_path(path):
+    if not path or os.path.isabs(path):
+        return path
+    return os.path.abspath(os.path.join(PROJECT_DIR, path))
+
 def set_rand_seed(seed=1998):
     print("Random Seed: ", seed)
     random.seed(seed)
@@ -88,10 +98,12 @@ if __name__=='__main__':
     batch_size = args.batch_size
     database = args.database
     img_length_read = args.img_length_read
-    data_dir_color = args.data_dir_color
-    data_dir_depth = args.data_dir_depth
+    data_dir_color = resolve_project_path(args.data_dir_color)
+    data_dir_depth = resolve_project_path(args.data_dir_depth)
+    data_dir_pc = resolve_project_path(args.data_dir_pc)
     best_all = np.zeros([args.k_fold_num, 4])
-    os.makedirs('ckpts', exist_ok=True)
+    ckpt_dir = project_path('ckpts')
+    os.makedirs(ckpt_dir, exist_ok=True)
 
     for k_fold_id in range(1,args.k_fold_num + 1):
 
@@ -102,28 +114,28 @@ if __name__=='__main__':
 
         quality_classes =['bad', 'poor', 'fair', 'good', 'excellent'] 
         if database == 'SJTU':           
-            train_filename_list = './csvfiles/sjtu_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/sjtu_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/sjtu_data_info/total_raw_score.csv'
+            train_filename_list = project_path('csvfiles', 'sjtu_data_info', 'train_'+str(k_fold_id)+'.csv')
+            test_filename_list = project_path('csvfiles', 'sjtu_data_info', 'test_'+str(k_fold_id)+'.csv')
+            raw_score_path = project_path('csvfiles', 'sjtu_data_info', 'total_raw_score.csv')
             score_list = [2.0, 4.0, 6.0, 8.0, 10.0]
 
 
         elif database == 'LS_PCQA_part':
-            train_filename_list = './csvfiles/ls_pcqa_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/ls_pcqa_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/ls_pcqa_data_info/total_raw_score.csv'
+            train_filename_list = project_path('csvfiles', 'ls_pcqa_data_info', 'train_'+str(k_fold_id)+'.csv')
+            test_filename_list = project_path('csvfiles', 'ls_pcqa_data_info', 'test_'+str(k_fold_id)+'.csv')
+            raw_score_path = project_path('csvfiles', 'ls_pcqa_data_info', 'total_raw_score.csv')
             score_list = [1.0, 2.0, 3.0, 4.0, 5.0]
 
         elif database == 'BASICS':
-            train_filename_list = './csvfiles/basics_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/basics_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/basics_data_info/total_raw_score.csv'
+            train_filename_list = project_path('csvfiles', 'basics_data_info', 'train_'+str(k_fold_id)+'.csv')
+            test_filename_list = project_path('csvfiles', 'basics_data_info', 'test_'+str(k_fold_id)+'.csv')
+            raw_score_path = project_path('csvfiles', 'basics_data_info', 'total_raw_score.csv')
             score_list = [0.0, 1.0, 2.0, 3.0, 4.0]
 
         elif database == 'WPC':
-            train_filename_list = './csvfiles/wpc_data_info/train_'+str(k_fold_id)+'.csv'
-            test_filename_list = './csvfiles/wpc_data_info/test_'+str(k_fold_id)+'.csv'
-            raw_score_path = './csvfiles/wpc_data_info/total_raw_score.csv'
+            train_filename_list = project_path('csvfiles', 'wpc_data_info', 'train_'+str(k_fold_id)+'.csv')
+            test_filename_list = project_path('csvfiles', 'wpc_data_info', 'test_'+str(k_fold_id)+'.csv')
+            raw_score_path = project_path('csvfiles', 'wpc_data_info', 'total_raw_score.csv')
             score_list = [20.0, 40.0, 60.0, 80.0, 100.0]
         else:
             raise ValueError(f"Unsupported database: {database}")
@@ -166,8 +178,8 @@ if __name__=='__main__':
 
         min_training_loss = 10000
         
-        train_dataset = CLIPPCQA_Dataset(data_dir_color = data_dir_color, data_dir_depth = data_dir_depth, datainfo_path = train_filename_list, raw_score_path = raw_score_path, transform = transformations_train, img_length_read = img_length_read, data_dir_pc = args.data_dir_pc, use_geometry = args.use_geometry, geom_num_points = args.geom_num_points)
-        test_dataset = CLIPPCQA_Dataset(data_dir_color = data_dir_color, data_dir_depth = data_dir_depth, datainfo_path = test_filename_list, raw_score_path = raw_score_path, transform = transformations_test, img_length_read = img_length_read, is_train = False, data_dir_pc = args.data_dir_pc, use_geometry = args.use_geometry, geom_num_points = args.geom_num_points)
+        train_dataset = CLIPPCQA_Dataset(data_dir_color = data_dir_color, data_dir_depth = data_dir_depth, datainfo_path = train_filename_list, raw_score_path = raw_score_path, transform = transformations_train, img_length_read = img_length_read, data_dir_pc = data_dir_pc, use_geometry = args.use_geometry, geom_num_points = args.geom_num_points)
+        test_dataset = CLIPPCQA_Dataset(data_dir_color = data_dir_color, data_dir_depth = data_dir_depth, datainfo_path = test_filename_list, raw_score_path = raw_score_path, transform = transformations_test, img_length_read = img_length_read, is_train = False, data_dir_pc = data_dir_pc, use_geometry = args.use_geometry, geom_num_points = args.geom_num_points)
         
         for epoch in range(num_epochs):
             train_loader = torch.utils.data.DataLoader(dataset=train_dataset, batch_size=batch_size, shuffle=True, num_workers=8)
@@ -242,7 +254,7 @@ if __name__=='__main__':
                 if avg_loss < min_training_loss:
                     print('--------------------------------')
                     print("Update best model using best_val_criterion ")
-                    torch.save(model.state_dict(), 'ckpts/' + database + '_' + str(k_fold_id) + '_best_model.pth')
+                    torch.save(model.state_dict(), os.path.join(ckpt_dir, database + '_' + str(k_fold_id) + '_best_model.pth'))
                     best[0:4] = [test_PLCC, test_SROCC, test_RMSE, test_KROCC]
                     min_training_loss = avg_loss
 

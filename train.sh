@@ -9,21 +9,24 @@
 # --k_fold_num 5 \
 # >> logs/BASICS.log
 
-mkdir -p logs
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DATASET_DIR="${SCRIPT_DIR}/dataset"
+LOG_DIR="${SCRIPT_DIR}/logs"
+mkdir -p "${LOG_DIR}"
 
-CUDA_VISIBLE_DEVICES=0,1 python -u main.py \
+CUDA_VISIBLE_DEVICES=0,1 python -u "${SCRIPT_DIR}/main.py" \
   --learning_rate 0.000004 \
   --batch_size 4 \
   --database SJTU \
   --img_length_read 6 \
-  --data_dir_color /beegfs/scratch/maithanhhung5/mdt-point-cloud/CLIP-PCQA/dataset/SJTU-PCQA_maps/6view \
-  --data_dir_depth /beegfs/scratch/maithanhhung5/mdt-point-cloud/CLIP-PCQA/dataset/SJTU-PCQA_maps/6view_depth \
+  --data_dir_color "${DATASET_DIR}/SJTU-PCQA_maps/6view" \
+  --data_dir_depth "${DATASET_DIR}/SJTU-PCQA_maps/6view_depth" \
   --use_geometry \
-  --data_dir_pc /beegfs/scratch/maithanhhung5/mdt-point-cloud/CLIP-PCQA/dataset/SJTU-PCQA_points \
+  --data_dir_pc "${DATASET_DIR}/SJTU-PCQA_points" \
   --geom_num_points 2048 \
   --num_epochs 50 \
   --k_fold_num 9 \
-  >> logs/SJTU-PCQA.log
+  >> "${LOG_DIR}/SJTU-PCQA.log"
 # --learning_rate 0.000004 \
 # --batch_size 16 \
 # --database SJTU  \
