@@ -26,7 +26,7 @@ CUDA_VISIBLE_DEVICES=0,1 python -u "${SCRIPT_DIR}/main.py" \
   --geom_num_points 2048 \
   --num_epochs 50 \
   --k_fold_num 9 \
-  >> "${LOG_DIR}/SJTU-PCQA.log"
+  2>&1 | tee -a "${LOG_DIR}/SJTU-PCQA.log"
 # --learning_rate 0.000004 \
 # --batch_size 16 \
 # --database SJTU  \
