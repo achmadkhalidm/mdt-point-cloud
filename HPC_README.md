@@ -69,12 +69,12 @@ cd /beegfs/scratch/maithanhhung5/mdt-point-cloud
 sbatch CLIP-PCQA/slurm_train_sjtu_geom.sh
 ```
 
-The default batch script uses the same resource shape as the valid interactive command: `--partition=gpu --gres=gpu:2 --cpus-per-task=8 --mem=64G --time=24:00:00`. `train.sh` respects Slurm's `CUDA_VISIBLE_DEVICES`; if Slurm assigns two GPUs, the code uses those two GPUs.
+The default batch script currently uses a one-GPU diagnostic run: `--partition=gpu --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=24:00:00`. `train.sh` respects Slurm's `CUDA_VISIBLE_DEVICES`; if Slurm assigns one GPU, the code uses that one GPU.
 
 Equivalent interactive allocation:
 
 ```bash
-srun --partition=gpu --gres=gpu:2 --cpus-per-task=8 --mem=64G --time=24:00:00 --pty bash
+srun --partition=gpu --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=24:00:00 --pty bash
 ```
 
 Monitor the job:
