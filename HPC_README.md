@@ -80,7 +80,7 @@ srun --partition=gpu --gres=gpu:2 --cpus-per-task=8 --mem=64G --time=24:00:00 --
 Monitor the job:
 
 ```bash
-squeue -u maithanhhungt
+squeue -u maithanhhung5
 tail -f CLIP-PCQA/logs/SJTU-PCQA.log
 ```
 
@@ -120,3 +120,7 @@ Logs are saved to:
 ```text
 CLIP-PCQA/logs/SJTU-PCQA.log
 ```
+
+## Slurm Path Note
+
+Slurm may execute a copied batch script from an internal directory such as `/var/tmp/slurmd_spool/job<id>`. The provided `slurm_train_sjtu_geom.sh` avoids that path by using `SLURM_SUBMIT_DIR` as the project root. Submit from `/beegfs/scratch/maithanhhung5/mdt-point-cloud` unless you override `REPO_ROOT` manually.

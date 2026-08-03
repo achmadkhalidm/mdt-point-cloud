@@ -12,17 +12,20 @@
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+SUBMIT_DIR="${SLURM_SUBMIT_DIR:-$(pwd)}"
+REPO_ROOT="${REPO_ROOT:-${SUBMIT_DIR}}"
 
-HOST_CLIP_DIR="${HOST_CLIP_DIR:-${SCRIPT_DIR}}"
+HOST_CLIP_DIR="${HOST_CLIP_DIR:-${REPO_ROOT}/CLIP-PCQA}"
 CONTAINER_CLIP_DIR="${CONTAINER_CLIP_DIR:-/workspace/mdt-point-cloud/CLIP-PCQA}"
 SIF_IMAGE="${SIF_IMAGE:-${REPO_ROOT}/clip-pcqa-geom.sif}"
+LOG_DIR="${HOST_CLIP_DIR}/logs"
 
-mkdir -p "${SCRIPT_DIR}/logs"
+mkdir -p "${LOG_DIR}"
 
 echo "Job ID: ${SLURM_JOB_ID:-local}"
 echo "Node: $(hostname)"
+echo "Submit dir: ${SUBMIT_DIR}"
+echo "Repo root: ${REPO_ROOT}"
 echo "Host CLIP-PCQA dir: ${HOST_CLIP_DIR}"
 echo "Container CLIP-PCQA dir: ${CONTAINER_CLIP_DIR}"
 echo "Container image: ${SIF_IMAGE}"
