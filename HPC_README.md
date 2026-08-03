@@ -1,0 +1,116 @@
+# CLIP-PCQA Geometry HPC Run Guide
+
+This guide runs the SJTU geometry-enabled CLIP-PCQA training job on the TU Berlin HPC with Singularity/Apptainer and Slurm.
+
+## Login
+
+Connect to the gateway:
+
+```bash
+ssh maithanhhungt@gateway.hpc.tu-berlin.de
+```
+
+Work from the scratch project root:
+
+```bash
+cd /beegfs/scratch/maithanhhung5/mdt-point-cloud
+```
+
+Expected files:
+
+```bash
+ls CLIP-PCQA/train.sh
+ls CLIP-PCQA/slurm_train_sjtu_geom.sh
+ls clip-pcqa-geom.sif
+```
+
+## Expected Dataset Layout
+
+`train.sh` expects the SJTU data under the bound `CLIP-PCQA/dataset` folder:
+
+```text
+CLIP-PCQA/dataset/SJTU-PCQA_maps/6view
+CLIP-PCQA/dataset/SJTU-PCQA_maps/6view_depth
+CLIP-PCQA/dataset/SJTU-PCQA_points
+CLIP-PCQA/csvfiles/sjtu_data_info/train_1.csv
+CLIP-PCQA/csvfiles/sjtu_data_info/test_1.csv
+```
+
+The geometry branch resolves distorted names such as `statue_16.ply` to the reference point cloud `statue.ply`.
+
+## Interactive Container Test
+
+Before submitting a long job, open the container once:
+
+```bash
+singularity shell --nv \
+  --bind /beegfs/scratch/maithanhhung5/mdt-point-cloud/CLIP-PCQA:/workspace/mdt-point-cloud/CLIP-PCQA \
+  /beegfs/scratch/maithanhhung5/mdt-point-cloud/clip-pcqa-geom.sif
+```
+
+Inside the container:
+
+```bash
+bash /workspace/mdt-point-cloud/CLIP-PCQA/train.sh
+```
+
+Training output is printed to the terminal and appended to:
+
+```text
+CLIP-PCQA/logs/SJTU-PCQA.log
+```
+
+## Submit With Slurm
+
+From the project root:
+
+```bash
+cd /beegfs/scratch/maithanhhung5/mdt-point-cloud
+sbatch CLIP-PCQA/slurm_train_sjtu_geom.sh
+```
+
+The default job requests two GPUs because `train.sh` uses `CUDA_VISIBLE_DEVICES=0,1`. For a one-GPU run, change both `#SBATCH --gres=gpu:2` in `slurm_train_sjtu_geom.sh` and `CUDA_VISIBLE_DEVICES=0,1` in `train.sh`.
+
+Monitor the job:
+
+```bash
+squeue -u maithanhhungt
+tail -f CLIP-PCQA/logs/SJTU-PCQA.log
+```
+
+Slurm stdout and stderr are written in the submit directory as:
+
+```text
+slurm-clip-pcqa-sjtu-geom-<jobid>.out
+slurm-clip-pcqa-sjtu-geom-<jobid>.err
+```
+
+## Custom Paths
+
+If the image or bind path differs, override variables at submit time:
+
+```bash
+sbatch \
+  --export=ALL,SIF_IMAGE=/path/to/clip-pcqa-geom.sif,HOST_CLIP_DIR=/beegfs/scratch/maithanhhung5/mdt-point-cloud/CLIP-PCQA \
+  CLIP-PCQA/slurm_train_sjtu_geom.sh
+```
+
+If your cluster requires a partition or account, add it to the submit command:
+
+```bash
+sbatch --partition=gpu --account=<account_name> CLIP-PCQA/slurm_train_sjtu_geom.sh
+```
+
+## Outputs
+
+Model checkpoints are saved to:
+
+```text
+CLIP-PCQA/ckpts/SJTU_<fold>_best_model.pth
+```
+
+Logs are saved to:
+
+```text
+CLIP-PCQA/logs/SJTU-PCQA.log
+```
