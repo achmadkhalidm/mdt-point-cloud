@@ -2,6 +2,7 @@
 #SBATCH --job-name=clip-pcqa-sjtu-geom
 #SBATCH --output=slurm-%x-%j.out
 #SBATCH --error=slurm-%x-%j.err
+#SBATCH --partition=gpu
 #SBATCH --time=24:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

@@ -69,7 +69,7 @@ cd /beegfs/scratch/maithanhhung5/mdt-point-cloud
 sbatch CLIP-PCQA/slurm_train_sjtu_geom.sh
 ```
 
-The default job requests two GPUs because `train.sh` uses `CUDA_VISIBLE_DEVICES=0,1`. For a one-GPU run, change both `#SBATCH --gres=gpu:2` in `slurm_train_sjtu_geom.sh` and `CUDA_VISIBLE_DEVICES=0,1` in `train.sh`.
+The default batch script uses the same resource shape as the valid interactive command: `--partition=gpu --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=24:00:00`. `train.sh` respects Slurm's `CUDA_VISIBLE_DEVICES`; if Slurm assigns one GPU, the code uses that one GPU.
 
 Monitor the job:
 
@@ -98,7 +98,7 @@ sbatch \
 If your cluster requires a partition or account, add it to the submit command:
 
 ```bash
-sbatch --partition=gpu --account=<account_name> CLIP-PCQA/slurm_train_sjtu_geom.sh
+sbatch --account=<account_name> CLIP-PCQA/slurm_train_sjtu_geom.sh
 ```
 
 ## Outputs

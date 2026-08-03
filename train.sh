@@ -14,7 +14,7 @@ DATASET_DIR="${SCRIPT_DIR}/dataset"
 LOG_DIR="${SCRIPT_DIR}/logs"
 mkdir -p "${LOG_DIR}"
 
-CUDA_VISIBLE_DEVICES=0,1 python -u "${SCRIPT_DIR}/main.py" \
+CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}" python -u "${SCRIPT_DIR}/main.py" \
   --learning_rate 0.000004 \
   --batch_size 4 \
   --database SJTU \
