@@ -265,10 +265,15 @@ class CLIPPCQA_Dataset(data.Dataset):
                 projected_img[j] = projected_img[img_read_index-1]
                 depth_img[j] = depth_img[img_read_index-1]
 
-        y_mos = self.ply_mos.iloc[idx] 
+        y_mos = self.ply_mos.iloc[idx]
         y_label = torch.FloatTensor(np.array(y_mos))
 
-        raw_score_tensor_data = self.raw_score[self.raw_score['name'] == img_name].iloc[:, 1:].values.flatten()
+        raw_score_rows = self.raw_score[self.raw_score['name'] == img_name]
+        if len(raw_score_rows) == 0:
+            num_raters = self.raw_score.shape[1] - 1
+            raw_score_tensor_data = np.full(num_raters, float(y_mos), dtype=np.float32)
+        else:
+            raw_score_tensor_data = raw_score_rows.iloc[:, 1:].values.flatten().astype(np.float32)
 
         if self.use_geometry:
             point_patch = self._load_point_cloud(idx, img_name)

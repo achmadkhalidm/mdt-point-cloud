@@ -165,6 +165,7 @@ class CLIPPCQA_Net(nn.Module):
         self.score_list = score_list
         self.num_quality_classes = len(quality_classes)
         self.use_geometry = getattr(args, "use_geometry", False)
+        self.ablation_mask = getattr(args, "ablation_mask", None)
 
         self.clip_texture, _ = clip.load(clip_vis)
         self.clip_texture = self.clip_texture.to(torch.float32)
@@ -220,10 +221,10 @@ class CLIPPCQA_Net(nn.Module):
                 # patches per sample are averaged into one geometry descriptor.
                 if point_patches.dim() == 4:
                     bsz, patch_count, point_count, coords = point_patches.shape
-                    geom_features = compute_geom_features(point_patches.reshape(-1, point_count, coords))
+                    geom_features = compute_geom_features(point_patches.reshape(-1, point_count, coords), ablation_mask=self.ablation_mask)
                     geom_features = geom_features.reshape(bsz, patch_count, -1).mean(dim=1)
                 else:
-                    geom_features = compute_geom_features(point_patches)
+                    geom_features = compute_geom_features(point_patches, ablation_mask=self.ablation_mask)
             geom_features = geom_features.to(image_f.device).type(image_f.dtype)
             geom_f = self.geom_mlp(geom_features)
             geom_f = geom_f / geom_f.norm(dim=-1, keepdim=True).clamp_min(1e-6)

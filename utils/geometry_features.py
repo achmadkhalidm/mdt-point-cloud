@@ -1,13 +1,27 @@
 import torch
 
+# Feature group definitions for ablation study
+FEATURE_GROUPS = {
+    "density":          [0],
+    "radial":           [1, 2, 3],
+    "bbox":             [4, 5, 6, 7],
+    "eigenvalues":      [8, 9, 10],
+    "shape":            [11, 12, 13, 14, 15, 16, 17, 18],
+    "normal":           [19, 20, 21],
+}
 
-def compute_geom_features(points, eps=1e-6):
+
+def compute_geom_features(points, eps=1e-6, ablation_mask=None):
     """Compute fixed-length geometry descriptors for point cloud patches.
 
     Args:
         points: Tensor with shape ``[N, 3]`` or ``[B, N, 3]`` containing xyz
             coordinates. NaN/Inf values are replaced with zeros.
         eps: Small constant used for divisions and logarithms.
+        ablation_mask: Optional list of feature group names to zero out.
+            Valid group names: 'density', 'radial', 'bbox', 'eigenvalues',
+            'shape', 'normal'. Example: ['density', 'normal'] zeros out
+            features 0 and 19-21. None means use all features (default).
 
     Returns:
         Tensor with shape ``[F]`` for unbatched input or ``[B, F]`` for batched
@@ -64,23 +78,35 @@ def compute_geom_features(points, eps=1e-6):
 
     features = torch.cat(
         [
-            density,
-            mean_radius,
-            std_radius,
-            max_radius,
-            bbox_size / bbox_diag,
-            bbox_diag,
-            eig_norm,
-            linearity,
-            planarity,
-            scattering,
-            curvature,
-            anisotropy,
-            omnivariance,
-            eigenentropy,
-            surface_variation,
-            normal,
+            density,           # 0
+            mean_radius,       # 1
+            std_radius,        # 2
+            max_radius,        # 3
+            bbox_size / bbox_diag,  # 4-6
+            bbox_diag,         # 7
+            eig_norm,          # 8-10
+            linearity,         # 11
+            planarity,         # 12
+            scattering,        # 13
+            curvature,         # 14
+            anisotropy,        # 15
+            omnivariance,      # 16
+            eigenentropy,      # 17
+            surface_variation, # 18
+            normal,            # 19-21
         ],
         dim=1,
     )
+
+    # Ablation: zero out specified feature groups
+    if ablation_mask is not None:
+        for group_name in ablation_mask:
+            if group_name not in FEATURE_GROUPS:
+                raise ValueError(
+                    f"Unknown feature group '{group_name}'. "
+                    f"Valid groups: {list(FEATURE_GROUPS.keys())}"
+                )
+            for idx in FEATURE_GROUPS[group_name]:
+                features[:, idx] = 0.0
+
     return features.squeeze(0) if unbatched else features

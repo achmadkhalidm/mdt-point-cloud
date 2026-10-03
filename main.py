@@ -62,6 +62,7 @@ def parse_args():
     parser.add_argument('--data_dir_pc', default='', type=str, help = 'path to point cloud files for geometry branch')
     parser.add_argument('--use_geometry', action='store_true', help='enable geometry feature branch G')
     parser.add_argument('--geom_num_points', default=2048, type=int, help='number of xyz points sampled per patch')
+    parser.add_argument('--ablation_mask', default=None, type=str, help=("Comma-separated feature groups to zero out for ablation study. Valid: density,radial,bbox,eigenvalues,shape,normal. For example: --ablation_mask density,normal"))
     parser.add_argument('--img_length_read', default=6, type=int, help = 'number of the using images')
     parser.add_argument('--n_ctx', default=16, type=int, help = 'number of context vectors')
     parser.add_argument('--database', default='SJTU', type=str)
@@ -89,6 +90,9 @@ if __name__=='__main__':
     print('*************************************************************************************************************************')
     args = parse_args()
     extend_args(args)
+
+    if args.ablation_mask: args.ablation_mask = [g.strip() for g in args.ablation_mask.split(",")]
+    else: args.ablation_mask = None
 
     set_rand_seed()
 
@@ -207,12 +211,18 @@ if __name__=='__main__':
 
                 # compute loss
                 loss = criterion(texture_f, depth_f, original_scores, pred_CDF)
+                # Add NaN loss check during training
+                if torch.isnan(loss):
+                    print(f"WARNING: NaN loss at epoch {epoch+1}, batch {i}. Skipping this batch.")
+                    optimizer.zero_grad()
+                    continue
                 loss.requires_grad_(True)
                 batch_losses.append(loss.item())
                 batch_losses_each_disp.append(loss.item())
                 optimizer.zero_grad()   # clear gradients for next train
 
                 torch.autograd.backward(loss)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0) #add gradient clipping to prevent NaN from happening
                 optimizer.step()
 
             avg_loss = sum(batch_losses) / max(len(batch_losses), 1)
@@ -244,11 +254,17 @@ if __name__=='__main__':
                     texture_f, depth_f, quality_score, pred_dis, pred_CDF = model(imgs, depth_imgs, point_patches=point_patches)
                     y_output[i] = quality_score.item()
 
-                y_output_logistic = fit_function(y_test, y_output)
-                test_PLCC = stats.pearsonr(y_output_logistic, y_test)[0]
-                test_SROCC = stats.spearmanr(y_output, y_test)[0]
-                test_RMSE = np.sqrt(((y_output_logistic-y_test) ** 2).mean())
-                test_KROCC = scipy.stats.kendalltau(y_output, y_test)[0]
+                # Add NaN guard
+                if np.any(np.isnan(y_output)) or np.any(np.isinf(y_output)):
+                    print("WARNING: NaN/Inf in predictions, skipping logistic fit")
+                    y_output_logistic = np.zeros_like(y_output)
+                    test_PLCC, test_SROCC, test_RMSE, test_KROCC = 0.0, 0.0, 0.0, 0.0
+                else:
+                    y_output_logistic = fit_function(y_test, y_output)
+                    test_PLCC = stats.pearsonr(y_output_logistic, y_test)[0]
+                    test_SROCC = stats.spearmanr(y_output, y_test)[0]
+                    test_RMSE = np.sqrt(((y_output_logistic-y_test) ** 2).mean())
+                    test_KROCC = scipy.stats.kendalltau(y_output, y_test)[0]
                 print("Test results: PLCC={:.4f}, SROCC={:.4f}, RMSE={:.4f}, KROCC={:.4f}".format(test_PLCC, test_SROCC, test_RMSE, test_KROCC))
 
                 if avg_loss < min_training_loss:
