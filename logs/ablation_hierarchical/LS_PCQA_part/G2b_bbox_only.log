@@ -1,0 +1,353 @@
+INFO:    Mounting image with FUSE.
+WARNING: group: unknown groupid 1330400513
+*************************************************************************************************************************
+Random Seed:  1998
+The current k_fold_id is 1
+Trainging set: /beegfs/scratch/achmadkhalidm/mdt-point-cloud/CLIP-PCQA/csvfiles/ls_pcqa_data_info/train_1.csv
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Using Adam optimizer, initial learning rate: 4e-06
+Using dataset: LS_PCQA_part
+Ready to train network
+*************************************************************************************************************************
+Total trainable parameters: 173353260
+Epoch 1 averaged training loss: 1.5589
+The current learning rate is 0.0000040000
+Epoch 1 training time cost: 185.3350 seconds
+Test results: PLCC=0.6604, SROCC=0.6326, RMSE=0.6158, KROCC=0.4648
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.6604, SROCC=0.6326, RMSE=0.6158, KROCC=0.4648
+=========================================================================
+Epoch 2 averaged training loss: 1.4030
+The current learning rate is 0.0000040000
+Epoch 2 training time cost: 183.2487 seconds
+Test results: PLCC=0.6915, SROCC=0.6937, RMSE=0.5924, KROCC=0.5142
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.6915, SROCC=0.6937, RMSE=0.5924, KROCC=0.5142
+=========================================================================
+Epoch 3 averaged training loss: 1.2714
+The current learning rate is 0.0000040000
+Epoch 3 training time cost: 183.3424 seconds
+Test results: PLCC=0.7369, SROCC=0.7252, RMSE=0.5544, KROCC=0.5482
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7369, SROCC=0.7252, RMSE=0.5544, KROCC=0.5482
+=========================================================================
+Epoch 4 averaged training loss: 1.1749
+The current learning rate is 0.0000040000
+Epoch 4 training time cost: 183.2222 seconds
+Test results: PLCC=0.7384, SROCC=0.7390, RMSE=0.5531, KROCC=0.5594
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7384, SROCC=0.7390, RMSE=0.5531, KROCC=0.5594
+=========================================================================
+Epoch 5 averaged training loss: 1.0716
+The current learning rate is 0.0000036000
+Epoch 5 training time cost: 183.3424 seconds
+Test results: PLCC=0.7386, SROCC=0.7165, RMSE=0.5529, KROCC=0.5486
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7386, SROCC=0.7165, RMSE=0.5529, KROCC=0.5486
+=========================================================================
+Epoch 6 averaged training loss: 1.0284
+The current learning rate is 0.0000036000
+Epoch 6 training time cost: 183.1558 seconds
+Test results: PLCC=0.7192, SROCC=0.6972, RMSE=0.5698, KROCC=0.5271
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7192, SROCC=0.6972, RMSE=0.5698, KROCC=0.5271
+=========================================================================
+Epoch 7 averaged training loss: 1.0381
+The current learning rate is 0.0000036000
+Epoch 7 training time cost: 183.4227 seconds
+Test results: PLCC=0.7425, SROCC=0.7446, RMSE=0.5493, KROCC=0.5579
+Epoch 8 averaged training loss: 0.9636
+The current learning rate is 0.0000036000
+Epoch 8 training time cost: 183.3437 seconds
+Test results: PLCC=0.7506, SROCC=0.7300, RMSE=0.5419, KROCC=0.5505
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7506, SROCC=0.7300, RMSE=0.5419, KROCC=0.5505
+=========================================================================
+Epoch 9 averaged training loss: 0.9463
+The current learning rate is 0.0000036000
+Epoch 9 training time cost: 183.0524 seconds
+Test results: PLCC=0.7131, SROCC=0.7096, RMSE=0.5750, KROCC=0.5425
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7131, SROCC=0.7096, RMSE=0.5750, KROCC=0.5425
+=========================================================================
+Epoch 10 averaged training loss: 0.9145
+The current learning rate is 0.0000032400
+Epoch 10 training time cost: 183.1944 seconds
+Test results: PLCC=0.7369, SROCC=0.7339, RMSE=0.5544, KROCC=0.5593
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7369, SROCC=0.7339, RMSE=0.5544, KROCC=0.5593
+=========================================================================
+Epoch 11 averaged training loss: 0.8579
+The current learning rate is 0.0000032400
+Epoch 11 training time cost: 183.1344 seconds
+Test results: PLCC=0.8015, SROCC=0.8114, RMSE=0.4905, KROCC=0.6416
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.8015, SROCC=0.8114, RMSE=0.4905, KROCC=0.6416
+=========================================================================
+Epoch 12 averaged training loss: 0.8663
+The current learning rate is 0.0000032400
+Epoch 12 training time cost: 183.2898 seconds
+Test results: PLCC=0.7967, SROCC=0.8040, RMSE=0.4957, KROCC=0.6287
+Epoch 13 averaged training loss: 0.8369
+The current learning rate is 0.0000032400
+Epoch 13 training time cost: 183.5821 seconds
+Test results: PLCC=0.7940, SROCC=0.7947, RMSE=0.4986, KROCC=0.6165
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7940, SROCC=0.7947, RMSE=0.4986, KROCC=0.6165
+=========================================================================
+Epoch 14 averaged training loss: 0.8299
+The current learning rate is 0.0000032400
+Epoch 14 training time cost: 183.1390 seconds
+Test results: PLCC=0.7804, SROCC=0.7867, RMSE=0.5128, KROCC=0.6160
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7804, SROCC=0.7867, RMSE=0.5128, KROCC=0.6160
+=========================================================================
+Epoch 15 averaged training loss: 0.8200
+The current learning rate is 0.0000029160
+Epoch 15 training time cost: 183.0820 seconds
+Test results: PLCC=0.7446, SROCC=0.7434, RMSE=0.5475, KROCC=0.5676
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7446, SROCC=0.7434, RMSE=0.5475, KROCC=0.5676
+=========================================================================
+Epoch 16 averaged training loss: 0.7809
+The current learning rate is 0.0000029160
+Epoch 16 training time cost: 183.1798 seconds
+Test results: PLCC=0.7705, SROCC=0.7819, RMSE=0.5227, KROCC=0.6121
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7705, SROCC=0.7819, RMSE=0.5227, KROCC=0.6121
+=========================================================================
+Epoch 17 averaged training loss: 0.7796
+The current learning rate is 0.0000029160
+Epoch 17 training time cost: 183.0454 seconds
+Test results: PLCC=0.7696, SROCC=0.7747, RMSE=0.5237, KROCC=0.5932
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7696, SROCC=0.7747, RMSE=0.5237, KROCC=0.5932
+=========================================================================
+Epoch 18 averaged training loss: 0.7729
+The current learning rate is 0.0000029160
+Epoch 18 training time cost: 183.0494 seconds
+Test results: PLCC=0.7647, SROCC=0.7667, RMSE=0.5284, KROCC=0.5917
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7647, SROCC=0.7667, RMSE=0.5284, KROCC=0.5917
+=========================================================================
+Epoch 19 averaged training loss: 0.7649
+The current learning rate is 0.0000029160
+Epoch 19 training time cost: 183.1313 seconds
+Test results: PLCC=0.7689, SROCC=0.7725, RMSE=0.5244, KROCC=0.5951
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7689, SROCC=0.7725, RMSE=0.5244, KROCC=0.5951
+=========================================================================
+Epoch 20 averaged training loss: 0.7302
+The current learning rate is 0.0000026244
+Epoch 20 training time cost: 183.0515 seconds
+Test results: PLCC=0.7514, SROCC=0.7598, RMSE=0.5411, KROCC=0.5812
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7514, SROCC=0.7598, RMSE=0.5411, KROCC=0.5812
+=========================================================================
+Epoch 21 averaged training loss: 0.7227
+The current learning rate is 0.0000026244
+Epoch 21 training time cost: 182.9832 seconds
+Test results: PLCC=0.7945, SROCC=0.7977, RMSE=0.4981, KROCC=0.6253
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7945, SROCC=0.7977, RMSE=0.4981, KROCC=0.6253
+=========================================================================
+Epoch 22 averaged training loss: 0.7235
+The current learning rate is 0.0000026244
+Epoch 22 training time cost: 183.0316 seconds
+Test results: PLCC=0.7553, SROCC=0.7577, RMSE=0.5375, KROCC=0.5842
+Epoch 23 averaged training loss: 0.6975
+The current learning rate is 0.0000026244
+Epoch 23 training time cost: 183.3073 seconds
+Test results: PLCC=0.7611, SROCC=0.7630, RMSE=0.5319, KROCC=0.5901
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7611, SROCC=0.7630, RMSE=0.5319, KROCC=0.5901
+=========================================================================
+Epoch 24 averaged training loss: 0.6890
+The current learning rate is 0.0000026244
+Epoch 24 training time cost: 183.0413 seconds
+Test results: PLCC=0.7990, SROCC=0.7917, RMSE=0.4931, KROCC=0.6192
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7990, SROCC=0.7917, RMSE=0.4931, KROCC=0.6192
+=========================================================================
+Epoch 25 averaged training loss: 0.6893
+The current learning rate is 0.0000023620
+Epoch 25 training time cost: 182.8742 seconds
+Test results: PLCC=0.7670, SROCC=0.7715, RMSE=0.5262, KROCC=0.5927
+Epoch 26 averaged training loss: 0.6781
+The current learning rate is 0.0000023620
+Epoch 26 training time cost: 182.9529 seconds
+Test results: PLCC=0.7371, SROCC=0.7430, RMSE=0.5542, KROCC=0.5592
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7371, SROCC=0.7430, RMSE=0.5542, KROCC=0.5592
+=========================================================================
+Epoch 27 averaged training loss: 0.6688
+The current learning rate is 0.0000023620
+Epoch 27 training time cost: 183.0573 seconds
+Test results: PLCC=0.7918, SROCC=0.7962, RMSE=0.5009, KROCC=0.6262
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7918, SROCC=0.7962, RMSE=0.5009, KROCC=0.6262
+=========================================================================
+Epoch 28 averaged training loss: 0.6519
+The current learning rate is 0.0000023620
+Epoch 28 training time cost: 183.0469 seconds
+Test results: PLCC=0.7765, SROCC=0.7796, RMSE=0.5168, KROCC=0.6073
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7765, SROCC=0.7796, RMSE=0.5168, KROCC=0.6073
+=========================================================================
+Epoch 29 averaged training loss: 0.6466
+The current learning rate is 0.0000023620
+Epoch 29 training time cost: 183.1439 seconds
+Test results: PLCC=0.7736, SROCC=0.7602, RMSE=0.5197, KROCC=0.5911
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7736, SROCC=0.7602, RMSE=0.5197, KROCC=0.5911
+=========================================================================
+Epoch 30 averaged training loss: 0.6474
+The current learning rate is 0.0000021258
+Epoch 30 training time cost: 183.3021 seconds
+Test results: PLCC=0.7747, SROCC=0.7638, RMSE=0.5186, KROCC=0.5922
+Epoch 31 averaged training loss: 0.6277
+The current learning rate is 0.0000021258
+Epoch 31 training time cost: 183.0733 seconds
+Test results: PLCC=0.7938, SROCC=0.8007, RMSE=0.4987, KROCC=0.6253
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7938, SROCC=0.8007, RMSE=0.4987, KROCC=0.6253
+=========================================================================
+Epoch 32 averaged training loss: 0.5946
+The current learning rate is 0.0000021258
+Epoch 32 training time cost: 182.9541 seconds
+Test results: PLCC=0.8094, SROCC=0.8165, RMSE=0.4816, KROCC=0.6429
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.8094, SROCC=0.8165, RMSE=0.4816, KROCC=0.6429
+=========================================================================
+Epoch 33 averaged training loss: 0.6251
+The current learning rate is 0.0000021258
+Epoch 33 training time cost: 183.0811 seconds
+Test results: PLCC=0.7934, SROCC=0.7880, RMSE=0.4992, KROCC=0.6083
+Epoch 34 averaged training loss: 0.6295
+The current learning rate is 0.0000021258
+Epoch 34 training time cost: 183.0598 seconds
+Test results: PLCC=0.7812, SROCC=0.7853, RMSE=0.5120, KROCC=0.6153
+Epoch 35 averaged training loss: 0.6036
+The current learning rate is 0.0000019132
+Epoch 35 training time cost: 183.1765 seconds
+Test results: PLCC=0.8004, SROCC=0.8051, RMSE=0.4916, KROCC=0.6328
+Epoch 36 averaged training loss: 0.6033
+The current learning rate is 0.0000019132
+Epoch 36 training time cost: 183.0719 seconds
+Test results: PLCC=0.8022, SROCC=0.7923, RMSE=0.4897, KROCC=0.6169
+Epoch 37 averaged training loss: 0.6005
+The current learning rate is 0.0000019132
+Epoch 37 training time cost: 183.3578 seconds
+Test results: PLCC=0.7988, SROCC=0.7981, RMSE=0.4934, KROCC=0.6300
+Epoch 38 averaged training loss: 0.5761
+The current learning rate is 0.0000019132
+Epoch 38 training time cost: 183.2374 seconds
+Test results: PLCC=0.7497, SROCC=0.7531, RMSE=0.5427, KROCC=0.5751
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7497, SROCC=0.7531, RMSE=0.5427, KROCC=0.5751
+=========================================================================
+Epoch 39 averaged training loss: 0.5913
+The current learning rate is 0.0000019132
+Epoch 39 training time cost: 183.1669 seconds
+Test results: PLCC=0.7964, SROCC=0.7993, RMSE=0.4959, KROCC=0.6257
+Epoch 40 averaged training loss: 0.5648
+The current learning rate is 0.0000017219
+Epoch 40 training time cost: 183.1287 seconds
+Test results: PLCC=0.7745, SROCC=0.7702, RMSE=0.5188, KROCC=0.5936
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7745, SROCC=0.7702, RMSE=0.5188, KROCC=0.5936
+=========================================================================
+Epoch 41 averaged training loss: 0.5725
+The current learning rate is 0.0000017219
+Epoch 41 training time cost: 183.5245 seconds
+Test results: PLCC=0.7759, SROCC=0.7779, RMSE=0.5174, KROCC=0.5990
+Epoch 42 averaged training loss: 0.5665
+The current learning rate is 0.0000017219
+Epoch 42 training time cost: 183.1585 seconds
+Test results: PLCC=0.8010, SROCC=0.8057, RMSE=0.4910, KROCC=0.6350
+Epoch 43 averaged training loss: 0.5652
+The current learning rate is 0.0000017219
+Epoch 43 training time cost: 183.4284 seconds
+Test results: PLCC=0.7935, SROCC=0.7883, RMSE=0.4991, KROCC=0.6135
+Epoch 44 averaged training loss: 0.5507
+The current learning rate is 0.0000017219
+Epoch 44 training time cost: 183.2986 seconds
+Test results: PLCC=0.7851, SROCC=0.7912, RMSE=0.5080, KROCC=0.6149
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7851, SROCC=0.7912, RMSE=0.5080, KROCC=0.6149
+=========================================================================
+Epoch 45 averaged training loss: 0.5535
+The current learning rate is 0.0000015497
+Epoch 45 training time cost: 183.1342 seconds
+Test results: PLCC=0.7915, SROCC=0.7957, RMSE=0.5012, KROCC=0.6187
+Epoch 46 averaged training loss: 0.5447
+The current learning rate is 0.0000015497
+Epoch 46 training time cost: 183.3700 seconds
+Test results: PLCC=0.7860, SROCC=0.7725, RMSE=0.5070, KROCC=0.5994
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.7860, SROCC=0.7725, RMSE=0.5070, KROCC=0.5994
+=========================================================================
+Epoch 47 averaged training loss: 0.5329
+The current learning rate is 0.0000015497
+Epoch 47 training time cost: 183.4313 seconds
+Test results: PLCC=0.8144, SROCC=0.8281, RMSE=0.4759, KROCC=0.6572
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.8144, SROCC=0.8281, RMSE=0.4759, KROCC=0.6572
+=========================================================================
+Epoch 48 averaged training loss: 0.5393
+The current learning rate is 0.0000015497
+Epoch 48 training time cost: 183.3828 seconds
+Test results: PLCC=0.7902, SROCC=0.7896, RMSE=0.5026, KROCC=0.6192
+Epoch 49 averaged training loss: 0.5242
+The current learning rate is 0.0000015497
+Epoch 49 training time cost: 183.5973 seconds
+Test results: PLCC=0.8150, SROCC=0.8225, RMSE=0.4752, KROCC=0.6529
+--------------------------------
+Update best model using best_val_criterion 
+Update min_trainloss results: PLCC=0.8150, SROCC=0.8225, RMSE=0.4752, KROCC=0.6529
+=========================================================================
+Epoch 50 averaged training loss: 0.5245
+The current learning rate is 0.0000013947
+Epoch 50 training time cost: 183.5445 seconds
+Test results: PLCC=0.7982, SROCC=0.8047, RMSE=0.4940, KROCC=0.6332
+---------------------------------------------------------------
+The best Val results: PLCC=0.8150, SROCC=0.8225, RMSE=0.4752, KROCC=0.6529
+*************************************************************************************************************************
+------------------------------ LS_PCQA_part -------------------------------
+num_epochs: 50 , batchsize: 4 , img_num: 6 , lr: 4e-06 n_ctx: 16 class_token_position: middle
+*************************************************************************************************************************
+The mean val results: PLCC=0.8150, SROCC=0.8225, RMSE=0.4752, KROCC=0.6529
+*************************************************************************************************************************
