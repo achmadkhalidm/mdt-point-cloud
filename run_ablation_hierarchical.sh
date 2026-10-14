@@ -179,6 +179,9 @@ run_phase1() {
     echo "PHASE 1: Within-group experiments — $DATABASE"
     echo "============================================================"
 
+    echo "--- All Features active ---"
+    run_experiment "all_features" "density,radial,bbox,eigenvalues,shape,normal"
+
     # Group 1: eigenvalues vs shape
     echo "--- Group 1: eigenvalues vs shape ---"
     run_experiment "G1a_eigenvalues_only"  "eigenvalues"

@@ -10,7 +10,7 @@ DATABASE="${1:-LS_PCQA_part}"
 K_FOLD="${2:-5}"
 SIF="/beegfs/scratch/achmadkhalidm/clippcqa.sif"
 BIND="/beegfs/scratch/achmadkhalidm/mdt-point-cloud:/mdt-point-cloud,/beegfs/scratch/maithanhhung5/mdt-point-cloud/CLIP-PCQA/dataset:/hung-dataset"
-LOG_DIR="/beegfs/scratch/achmadkhalidm/mdt-point-cloud/CLIP-PCQA/logs/ablation"
+LOG_DIR="/beegfs/scratch/achmadkhalidm/mdt-point-cloud/CLIP-PCQA/logs/ablation_leaveoneout"
 
 mkdir -p "$LOG_DIR"
 
