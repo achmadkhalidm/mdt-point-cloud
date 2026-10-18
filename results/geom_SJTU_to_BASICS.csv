@@ -1,0 +1,2 @@
+train_dataset,test_dataset,checkpoint,geometry_enabled,geom_num_points,num_test_samples,PLCC,SROCC,RMSE,KROCC
+SJTU,BASICS,SJTU_best_model.pth,True,2048,1494,0.6773769241740831,0.46276127705041364,0.7873968398657076,0.3238154416707971

@@ -54,6 +54,7 @@ def extend_args(args):
     args.prec = "fp32"  # fp16, fp32, amp
     args.class_token_position = "middle"  # 'middle' or 'end' or 'front'
     args.subsample_classes = "all"  # all, base or new
+    args.ablation_mask = None
 
 if __name__=='__main__':
     print('*************************************************************************************************************************')
@@ -156,12 +157,17 @@ if __name__=='__main__':
 
             # compute loss
             loss = criterion(texture_f, depth_f, original_scores, pred_CDF)
+            if torch.isnan(loss):
+                print(f"WARNING: NaN loss at epoch {epoch+1}, batch {i}. Skipping.")
+                optimizer.zero_grad()
+                continue
             loss.requires_grad_(True)
             batch_losses.append(loss.item())
             batch_losses_each_disp.append(loss.item())
             optimizer.zero_grad()   # clear gradients for next train
 
             torch.autograd.backward(loss)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
 
         avg_loss = sum(batch_losses) / (len(train_dataset) // batch_size)
@@ -177,5 +183,6 @@ if __name__=='__main__':
         if avg_loss < min_training_loss:
             print('--------------------------------')
             print("Update best model using best_val_criterion ")
+            os.makedirs('total_ckpts', exist_ok=True)
             torch.save(model.state_dict(), 'total_ckpts/' + database + '_best_model.pth')
             min_training_loss = avg_loss

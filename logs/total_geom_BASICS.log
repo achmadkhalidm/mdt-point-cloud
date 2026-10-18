@@ -1,0 +1,227 @@
+INFO:    Mounting image with FUSE.
+WARNING: group: unknown groupid 1330400513
+*************************************************************************************************************************
+Random Seed:  1998
+Trainging set: csvfiles/basics_data_info/total.csv
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Using Adam optimizer, initial learning rate: 4e-06
+Using dataset: BASICS
+Ready to train network
+*************************************************************************************************************************
+Epoch 1 averaged training loss: 1.2508
+The current learning rate is 0.0000040000
+Epoch 1 training time cost: 459.5463 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 2 averaged training loss: 1.0120
+The current learning rate is 0.0000040000
+Epoch 2 training time cost: 451.7314 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 3 averaged training loss: 0.9305
+The current learning rate is 0.0000040000
+Epoch 3 training time cost: 456.0182 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 4 averaged training loss: 0.8778
+The current learning rate is 0.0000040000
+Epoch 4 training time cost: 460.7366 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 5 averaged training loss: 0.8338
+The current learning rate is 0.0000036000
+Epoch 5 training time cost: 462.4306 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 6 averaged training loss: 0.8193
+The current learning rate is 0.0000036000
+Epoch 6 training time cost: 459.5771 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 7 averaged training loss: 0.7933
+The current learning rate is 0.0000036000
+Epoch 7 training time cost: 463.0081 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 8 averaged training loss: 0.7552
+The current learning rate is 0.0000036000
+Epoch 8 training time cost: 458.0083 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 9 averaged training loss: 0.7331
+The current learning rate is 0.0000036000
+Epoch 9 training time cost: 459.3296 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 10 averaged training loss: 0.7318
+The current learning rate is 0.0000032400
+Epoch 10 training time cost: 456.2952 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 11 averaged training loss: 0.7118
+The current learning rate is 0.0000032400
+Epoch 11 training time cost: 453.4929 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 12 averaged training loss: 0.6940
+The current learning rate is 0.0000032400
+Epoch 12 training time cost: 460.2795 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 13 averaged training loss: 0.6814
+The current learning rate is 0.0000032400
+Epoch 13 training time cost: 455.6038 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 14 averaged training loss: 0.6807
+The current learning rate is 0.0000032400
+Epoch 14 training time cost: 454.6670 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 15 averaged training loss: 0.6688
+The current learning rate is 0.0000029160
+Epoch 15 training time cost: 465.5819 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 16 averaged training loss: 0.6507
+The current learning rate is 0.0000029160
+Epoch 16 training time cost: 452.5811 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 17 averaged training loss: 0.6493
+The current learning rate is 0.0000029160
+Epoch 17 training time cost: 455.7761 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 18 averaged training loss: 0.6391
+The current learning rate is 0.0000029160
+Epoch 18 training time cost: 454.1274 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 19 averaged training loss: 0.6349
+The current learning rate is 0.0000029160
+Epoch 19 training time cost: 469.1421 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 20 averaged training loss: 0.6257
+The current learning rate is 0.0000026244
+Epoch 20 training time cost: 467.4255 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 21 averaged training loss: 0.6115
+The current learning rate is 0.0000026244
+Epoch 21 training time cost: 452.2485 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 22 averaged training loss: 0.5995
+The current learning rate is 0.0000026244
+Epoch 22 training time cost: 449.4733 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 23 averaged training loss: 0.6029
+The current learning rate is 0.0000026244
+Epoch 23 training time cost: 452.2250 seconds
+Epoch 24 averaged training loss: 0.5958
+The current learning rate is 0.0000026244
+Epoch 24 training time cost: 452.5599 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 25 averaged training loss: 0.5991
+The current learning rate is 0.0000023620
+Epoch 25 training time cost: 456.0751 seconds
+Epoch 26 averaged training loss: 0.5979
+The current learning rate is 0.0000023620
+Epoch 26 training time cost: 449.1510 seconds
+Epoch 27 averaged training loss: 0.5673
+The current learning rate is 0.0000023620
+Epoch 27 training time cost: 454.3123 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 28 averaged training loss: 0.5731
+The current learning rate is 0.0000023620
+Epoch 28 training time cost: 452.4102 seconds
+Epoch 29 averaged training loss: 0.5791
+The current learning rate is 0.0000023620
+Epoch 29 training time cost: 457.8659 seconds
+Epoch 30 averaged training loss: 0.5680
+The current learning rate is 0.0000021258
+Epoch 30 training time cost: 463.2883 seconds
+Epoch 31 averaged training loss: 0.5643
+The current learning rate is 0.0000021258
+Epoch 31 training time cost: 458.7143 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 32 averaged training loss: 0.5614
+The current learning rate is 0.0000021258
+Epoch 32 training time cost: 459.0257 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 33 averaged training loss: 0.5501
+The current learning rate is 0.0000021258
+Epoch 33 training time cost: 462.7492 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 34 averaged training loss: 0.5519
+The current learning rate is 0.0000021258
+Epoch 34 training time cost: 459.0868 seconds
+Epoch 35 averaged training loss: 0.5435
+The current learning rate is 0.0000019132
+Epoch 35 training time cost: 458.7807 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 36 averaged training loss: 0.5388
+The current learning rate is 0.0000019132
+Epoch 36 training time cost: 455.1890 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 37 averaged training loss: 0.5384
+The current learning rate is 0.0000019132
+Epoch 37 training time cost: 452.4403 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 38 averaged training loss: 0.5419
+The current learning rate is 0.0000019132
+Epoch 38 training time cost: 455.5050 seconds
+Epoch 39 averaged training loss: 0.5445
+The current learning rate is 0.0000019132
+Epoch 39 training time cost: 452.2938 seconds
+Epoch 40 averaged training loss: 0.5420
+The current learning rate is 0.0000017219
+Epoch 40 training time cost: 459.3267 seconds
+Epoch 41 averaged training loss: 0.5171
+The current learning rate is 0.0000017219
+Epoch 41 training time cost: 461.1768 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 42 averaged training loss: 0.5261
+The current learning rate is 0.0000017219
+Epoch 42 training time cost: 460.3001 seconds
+Epoch 43 averaged training loss: 0.5234
+The current learning rate is 0.0000017219
+Epoch 43 training time cost: 460.5398 seconds
+Epoch 44 averaged training loss: 0.5197
+The current learning rate is 0.0000017219
+Epoch 44 training time cost: 456.7401 seconds
+Epoch 45 averaged training loss: 0.5201
+The current learning rate is 0.0000015497
+Epoch 45 training time cost: 453.9479 seconds
+Epoch 46 averaged training loss: 0.5099
+The current learning rate is 0.0000015497
+Epoch 46 training time cost: 456.0943 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 47 averaged training loss: 0.5141
+The current learning rate is 0.0000015497
+Epoch 47 training time cost: 457.8806 seconds
+Epoch 48 averaged training loss: 0.5003
+The current learning rate is 0.0000015497
+Epoch 48 training time cost: 456.7814 seconds
+--------------------------------
+Update best model using best_val_criterion 
+Epoch 49 averaged training loss: 0.5043
+The current learning rate is 0.0000015497
+Epoch 49 training time cost: 458.3235 seconds
+Epoch 50 averaged training loss: 0.5010
+The current learning rate is 0.0000013947
+Epoch 50 training time cost: 469.1207 seconds

@@ -1,0 +1,25 @@
+INFO:    Mounting image with FUSE.
+WARNING: group: unknown groupid 1330400513
+======================================================================
+Training dataset: BASICS
+Testing dataset:  SJTU
+Checkpoint:       /mdt-point-cloud/CLIP-PCQA/total_ckpts/BASICS_best_model.pth
+Geometry enabled: True
+Geometry points:  2048
+Device:           cuda
+======================================================================
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Missing checkpoint keys: 0
+Unexpected checkpoint keys: 0
+Evaluated 100/378 batches
+Evaluated 200/378 batches
+Evaluated 300/378 batches
+
+Cross-dataset evaluation results
+Train dataset: BASICS
+Test dataset:  SJTU
+PLCC=0.4223, SROCC=0.3700, RMSE=2.1998, KROCC=0.2443
+
+Metrics saved to:     /mdt-point-cloud/CLIP-PCQA/results/geom_BASICS_to_SJTU.csv
+Predictions saved to: /mdt-point-cloud/CLIP-PCQA/results/geom_BASICS_to_SJTU_predictions.csv
