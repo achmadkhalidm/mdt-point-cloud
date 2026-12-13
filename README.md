@@ -8,7 +8,24 @@ An extension of **CLIP-PCQA** (Liu et al., AAAI 2025) for No-Reference Point Clo
 > Paper: [AAAI 2025](https://ojs.aaai.org/index.php/AAAI/article/view/32607) · [arXiv:2501.10071](https://arxiv.org/abs/2501.10071)
 > If you use this code, please cite the original paper (see [Citation](#citation)).
 
-## What is new compared to the original
+## Repository structure
+
+```
+.
+├── main.py                       # k-fold training and evaluation
+├── train_total.py                # training on the complete dataset
+├── cross_validation.py           # original cross-dataset evaluation
+├── cross_validation_geom.py      # cross-dataset evaluation with geometry
+├── get_projections.py            # color/depth map generation (needs pytorch3d)
+├── models/CLIPPCQA_Net.py        # network incl. geometry branch
+├── utils/                        # dataset, loss, geometry features
+├── clip/                         # CLIP implementation
+├── csvfiles/                     # k-fold splits and scores
+├── logs/                         # training and ablation logs
+└── run_*.sh, train*.sh           # experiment scripts
+```
+
+## Our additions
 
 | Component | Description |
 |---|---|
@@ -145,32 +162,12 @@ python -u main.py --database LS_PCQA_part --k_fold_num 1 --use_geometry \
 
 Training on a complete dataset (for cross-dataset evaluation) is done with `train_total.py` / `train_total.sh`, which saves to `total_ckpts/`. `cross_validation_geom.py` then evaluates the models across datasets.
 
-## Running on an HPC cluster
-
-`HPC_README.md`, `slurm_train_sjtu_geom.sh`, `run_ablation.sh`, `run_ablation_hierarchical.sh` and `run_cross_validation_geom.sh` were written for the TU Berlin HPC cluster (Slurm + Singularity). They contain cluster-specific paths and container locations that you need to adapt to your environment.
-
-## Repository structure
-
-```
-.
-├── main.py                       # k-fold training and evaluation
-├── train_total.py                # training on the complete dataset
-├── cross_validation.py           # original cross-dataset evaluation
-├── cross_validation_geom.py      # cross-dataset evaluation with geometry
-├── get_projections.py            # color/depth map generation (needs pytorch3d)
-├── models/CLIPPCQA_Net.py        # network incl. geometry branch
-├── utils/                        # dataset, loss, geometry features
-├── clip/                         # CLIP implementation
-├── csvfiles/                     # k-fold splits and scores
-├── logs/                         # training and ablation logs
-└── run_*.sh, train*.sh           # experiment scripts
-```
 
 ## Acknowledgements
 
 - [CLIP-PCQA](https://github.com/Olivialyt/CLIP-PCQA) (Liu et al.) is the foundation of this repository. Please also acknowledge the projects it builds upon: [MM-PCQA](https://github.com/zzc-1998/MM-PCQA), [CoOp](https://github.com/KaiyangZhou/CoOp) and [CLIP](https://github.com/openai/CLIP).
-- The geometry descriptors follow established covariance-eigenvalue features for point cloud analysis (e.g. Demantké et al. 2011, Weinmann et al. 2015).
-- Geometry branch developed together with @maithanhhung5 *(replace with the name and link he prefers)*.
+- The geometry descriptors follow established covariance-eigenvalue features for point cloud analysis.
+- Geometry branch developed together with Thanh Hung Mai (@maithanhhung5).
 - Developed as part of a project at TU Berlin.
 
 ## License
@@ -179,7 +176,7 @@ This repository is derived from CLIP-PCQA. Please refer to the [original reposit
 
 ## Citation
 
-If you use this code, please cite the original CLIP-PCQA paper:
+For now, if you use this code, please cite the original CLIP-PCQA paper:
 
 ```bibtex
 @article{liu2025clip,
