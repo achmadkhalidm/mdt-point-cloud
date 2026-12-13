@@ -165,14 +165,34 @@ Training on a complete dataset (for cross-dataset evaluation) is done with `trai
 
 ## Acknowledgements
 
-- [CLIP-PCQA](https://github.com/Olivialyt/CLIP-PCQA) (Liu et al.) is the foundation of this repository. Please also acknowledge the projects it builds upon: [MM-PCQA](https://github.com/zzc-1998/MM-PCQA), [CoOp](https://github.com/KaiyangZhou/CoOp) and [CLIP](https://github.com/openai/CLIP).
-- The geometry descriptors follow established covariance-eigenvalue features for point cloud analysis.
+**Foundation**
+- [CLIP-PCQA](https://github.com/Olivialyt/CLIP-PCQA) (Liu et al., AAAI 2025) is the foundation of this repository: architecture, training pipeline, losses, data splits and CLIP implementation.
+- The original CLIP-PCQA in turn builds on [MM-PCQA](https://github.com/zzc-1998/MM-PCQA) (Zhang et al.), [CoOp](https://github.com/KaiyangZhou/CoOp) and [CLIP](https://github.com/openai/CLIP) (Radford et al., 2021). Please acknowledge these projects as well.
+
+**Datasets**
+- SJTU-PCQA: Yang et al., *Predicting the Perceptual Quality of Point Cloud: A 3D-to-2D Projection-Based Exploration*, IEEE TMM 2021.
+- WPC: Liu et al., *Perceptual Quality Assessment of Colored 3D Point Clouds*, IEEE TVCG 2023.
+- LS-PCQA: Liu et al., *Point Cloud Quality Assessment: Dataset Construction and Learning-based No-Reference Metric*, 2022 ([arXiv:2012.11895](https://arxiv.org/abs/2012.11895)).
+- BASICS: Ak et al., *BASICS: Broad Quality Assessment of Static Point Clouds in a Compression Scenario*, IEEE TMM 2024.
+
+**Geometry features**
+- The covariance-eigenvalue descriptors (linearity, planarity, scattering, anisotropy, omnivariance, eigenentropy, surface variation) follow Weinmann et al., *Semantic Point Cloud Interpretation Based on Optimal Neighborhoods, Relevant Features and Efficient Classifiers*, ISPRS J. Photogramm. Remote Sens. 2015.
+- The general feature set is informed by the survey of Otepka et al., *Georeferenced Point Clouds: A Survey of Features and Point Cloud Management*, ISPRS Int. J. Geo-Inf. 2013.
+
+**Training and formats**
+- Optimizer: Adam (Kingma & Ba, 2014). Point cloud format: PLY (Turk, 1994).
+
+**Further reading**
+- Porcu et al., *No-Reference Objective Quality Metrics for 3D Point Clouds: A Review*, Sensors 2024, is a good overview of the NR-PCQA field.
+
+**People**
 - Geometry branch developed together with Thanh Hung Mai (@maithanhhung5).
 - Developed as part of a project at TU Berlin.
 
+
 ## License
 
-This repository is derived from CLIP-PCQA. Please refer to the [original repository](https://github.com/Olivialyt/CLIP-PCQA) for licensing terms.
+This repository is derived from CLIP-PCQA. For now, please refer to the [original repository](https://github.com/Olivialyt/CLIP-PCQA) for licensing terms.
 
 ## Citation
 
@@ -191,3 +211,136 @@ For now, if you use this code, please cite the original CLIP-PCQA paper:
   pages={5694-5702}
 }
 ```
+
+<details>
+<summary>BibTeX of all cited works</summary>
+
+```bibtex
+@misc{liu2025,
+      title={CLIP-PCQA: Exploring Subjective-Aligned Vision-Language Modeling for Point Cloud Quality Assessment}, 
+      author={Yating Liu and Yujie Zhang and Ziyu Shan and Yiling Xu},
+      year={2025},
+      eprint={2501.10071},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2501.10071}, 
+}
+
+@article{radford2021clip,
+  title   = {Learning Transferable Visual Models From Natural Language Supervision},
+  author  = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  year    = {2021},
+  journal = {arXiv preprint arXiv:2103.00020},
+  doi     = {10.48550/arXiv.2103.00020}
+}
+
+@article{mmpcqa,
+  title={MM-PCQA: Multi-modal learning for no-reference point cloud quality assessment}, 
+  author={Zicheng Zhang and Wei Sun and Xiongkuo Min and Quan Zhou and Jun He and Qiyuan Wang and Guangtao Zhai},
+  year={2023},
+  eprint={2209.00244},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2209.00244}, 
+}
+
+@article{weinmann2015semantic,
+  title   = {Semantic Point Cloud Interpretation Based on Optimal Neighborhoods, Relevant Features and Efficient Classifiers},
+  author  = {Weinmann, Martin and Jutzi, Boris and Hinz, Stefan and Mallet, Clément},
+  journal = {ISPRS Journal of Photogrammetry and Remote Sensing},
+  volume  = {105},
+  pages   = {286--304},
+  year    = {2015},
+  doi     = {10.1016/j.isprsjprs.2015.01.016}
+}
+
+@article{Otepka2013GeoreferencedPointClouds,
+  author    = {Johannes Otepka and Sajid Ghuffar and Christoph Waldhauser and Ronald Hochreiter and Norbert Pfeifer},
+  title     = {Georeferenced Point Clouds: A Survey of Features and Point Cloud Management},
+  journal   = {ISPRS International Journal of Geo-Information},
+  volume    = {2},
+  number    = {4},
+  pages     = {1038--1065},
+  year      = {2013},
+  doi       = {10.3390/ijgi2041038},
+  url       = {https://www.mdpi.com/2220-9964/2/4/1038}
+}
+
+@ARTICLE{sjtupaper,
+  author={Yang, Qi and Chen, Hao and Ma, Zhan and Xu, Yiling and Tang, Rongjun and Sun, Jun},
+  journal={IEEE Transactions on Multimedia}, 
+  title={Predicting the Perceptual Quality of Point Cloud: A 3D-to-2D Projection-Based Exploration}, 
+  year={2021},
+  volume={23},
+  number={},
+  pages={3877-3891},
+  keywords={Three-dimensional displays;Distortion;Image color analysis;Indexes;Distortion measurement;Image edge detection;3D-to-2D projection;point cloud;image features;quality assessment},
+  doi={10.1109/TMM.2020.3033117}}
+
+@ARTICLE{wpcpaper,
+  author={Liu, Qi and Su, Honglei and Duanmu, Zhengfang and Liu, Wentao and Wang, Zhou},
+  journal={IEEE Transactions on Visualization and Computer Graphics}, 
+  title={Perceptual Quality Assessment of Colored 3D Point Clouds}, 
+  year={2023},
+  volume={29},
+  number={8},
+  pages={3642-3655},
+  keywords={Point cloud compression;Monitoring;Color;Databases;Colored noise;Three-dimensional displays;Quality assessment;Point cloud;subjective quality assessment;attention model;objective quality assessment},
+  doi={10.1109/TVCG.2022.3167151}}
+
+@misc{lspaper,
+      title={Point Cloud Quality Assessment: Dataset Construction and Learning-based No-Reference Metric}, 
+      author={Yipeng Liu and Qi Yang and Yiling Xu and Le Yang},
+      year={2022},
+      eprint={2012.11895},
+      archivePrefix={arXiv},
+      primaryClass={eess.IV},
+      url={https://arxiv.org/abs/2012.11895}, 
+}
+
+@article{basicspaper,
+   title={BASICS: Broad Quality Assessment of Static Point Clouds in a Compression Scenario},
+   volume={26},
+   ISSN={1941-0077},
+   url={http://dx.doi.org/10.1109/TMM.2024.3355642},
+   DOI={10.1109/tmm.2024.3355642},
+   journal={IEEE Transactions on Multimedia},
+   publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+   author={Ak, Ali and Zerman, Emin and Quach, Maurice and Chetouani, Aladine and Smolic, Aljosa and Valenzise, Giuseppe and Le Callet, Patrick},
+   year={2024},
+   pages={6730–6742} }
+
+@article{adam,
+  title={Adam: A Method for Stochastic Optimization}, 
+  author={Diederik P. Kingma, Jimmy Ba},
+  year={2014},
+  eprint={1412.6980},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1412.6980}, 
+}
+
+@misc{turk1994ply,
+  author       = {Greg Turk},
+  title        = {The PLY Polygon File Format},
+  year         = {1994},
+  howpublished = {\url{http://www.paulbourke.net/dataformats/ply/}},
+  note         = {Stanford University, Computer Graphics Laboratory}
+}
+
+@article{lavado2024nrpcqa,
+AUTHOR = {Porcu, Simone and Marche, Claudio and Floris, Alessandro},
+TITLE = {No-Reference Objective Quality Metrics for 3D Point Clouds: A Review},
+JOURNAL = {Sensors},
+VOLUME = {24},
+YEAR = {2024},
+NUMBER = {22},
+ARTICLE-NUMBER = {7383},
+URL = {https://www.mdpi.com/1424-8220/24/22/7383},
+PubMedID = {39599159},
+ISSN = {1424-8220},
+DOI = {10.3390/s24227383}
+}
+```
+
+</details>
