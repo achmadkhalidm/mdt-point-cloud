@@ -182,9 +182,6 @@ Training on a complete dataset (for cross-dataset evaluation) is done with `trai
 **Training and formats**
 - Optimizer: Adam (Kingma & Ba, 2014). Point cloud format: PLY (Turk, 1994).
 
-**Further reading**
-- Porcu et al., *No-Reference Objective Quality Metrics for 3D Point Clouds: A Review*, Sensors 2024, is a good overview of the NR-PCQA field.
-
 **People**
 - Geometry branch developed together with Thanh Hung Mai (@maithanhhung5).
 - Developed as part of a project at TU Berlin.
